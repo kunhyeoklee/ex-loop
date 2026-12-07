@@ -1,3 +1,4 @@
+> P3 시연 당시 이름. 5회차 실습에서 privacy-critic은 reviewer로, loop-notice-writer는 writer로 바뀌었다.
 # 검수 결과 (privacy-critic) 회차 P3
 
 판정: **수정**

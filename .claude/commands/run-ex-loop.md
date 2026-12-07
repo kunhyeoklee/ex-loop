@@ -1,12 +1,13 @@
 ---
-description: 한 회차의 의견 원자료로 코딩부터 공지 초안, 검수까지 돌린다. 사용법 /run-ex-loop <회차ID>
+description: 의견정리팀 흐름. 한 회차 원자료를 코딩하고 집계/대조한 뒤 공지팀 작업 폴더를 만들어 /work로 넘긴다. 사용법 /run-ex-loop <회차ID>
 ---
 
 회차ID: $ARGUMENTS
 
-CLAUDE.md의 "실행 순서" 1~6단계를 그대로 수행한다.
-
-- 입력 파일 `data/$ARGUMENTS/raw.csv`, `data/$ARGUMENTS/response.csv`가 있는지 먼저 확인하고, 없으면 멈춘다.
-- 출력 폴더 `outputs/$ARGUMENTS/`를 만든다.
-- 각 단계가 끝날 때 logs/audit_log.csv에 한 줄씩 남긴다.
-- 6단계에서 담당자에게 넘길 내용을 출력하고 멈춘다. 게시하지 않는다.
+1. `data/$ARGUMENTS/raw.csv`, `data/$ARGUMENTS/response.csv`가 있는지 확인. 없으면 멈춘다.
+2. voice-coder를 불러 `outputs/$ARGUMENTS/coded.csv`를 만든다. 읽을 파일: raw.csv, rules/codebook.md, rules/guardrails.md, rules/schema.md.
+3. `python scripts/check_privacy.py outputs/$ARGUMENTS/coded.csv`. 탐지가 있으면 해당 행만 voice-coder에게 다시 익명화시킨다 (최대 2회).
+4. `python scripts/build_issues.py $ARGUMENTS` 로 `outputs/$ARGUMENTS/issues.csv`.
+5. `python scripts/sample_for_review.py $ARGUMENTS` 로 사람 재코딩 표본.
+6. `작업/공지_$ARGUMENTS/`를 만들고 `요청서.md`(팀: 공지팀)와 `자료/`(issues.csv, coded.csv의 익명화문장 열만)를 넣은 뒤 `/work 작업/공지_$ARGUMENTS` 흐름을 따른다.
+7. 각 단계를 `logs/audit_log.csv`에 남기고, 표본 재코딩과 공지 승인을 사람에게 요청한 뒤 멈춘다.

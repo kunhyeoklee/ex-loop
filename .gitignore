@@ -1,3 +1,11 @@
 __pycache__/
 .DS_Store
 data/real/
+아이디어.pptx
+*.pptx
+.env
+.env.*
+*.key
+*.pem
+.claude/settings.local.json
+작업/실제_*
