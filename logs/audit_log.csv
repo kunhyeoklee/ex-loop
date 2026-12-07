@@ -1,0 +1,7 @@
+실행시각,회차ID,단계,에이전트,입력,출력,판정,사유,승인자,승인시각
+2026-12-07T20:05,P3,1 코딩,voice-coder,data/P3/raw.csv,outputs/P3/coded.csv,완료,"발언 19건, 확신도 낮음 1건(5%), T99 2건",,
+2026-12-07T20:06,P3,2 익명성 1차,check_privacy.py,outputs/P3/coded.csv,,통과,정규식 탐지 0건 (원자료 2건 익명화 확인),,
+2026-12-07T20:06,P3,3 집계/대조,build_issues.py,outputs/P3/coded.csv; data/P3/response.csv,outputs/P3/issues.csv,완료,"이슈군 13개, 미회신 7개, 근거 없는 반영완료 1건 강등",,
+2026-12-07T20:08,P3,4 공지 초안,loop-notice-writer,outputs/P3/issues.csv,outputs/P3/notice_draft.md,완료,미확정 비율 67% 경고 부착,,
+2026-12-07T20:09,P3,5 검수,privacy-critic,coded.csv; notice_draft.md,outputs/P3/review.md,수정,C4 비고 노출 1건,,
+2026-12-07T20:10,P3,5 재검수,privacy-critic,notice_draft_v2.md,outputs/P3/review.md,통과,재시도 1회,,
